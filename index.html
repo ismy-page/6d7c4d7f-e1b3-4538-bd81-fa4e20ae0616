@@ -1,12 +1,177 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hans">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family & Kinship Explorer · 中文亲属称谓</title>
+    <meta name="description" content="Explore Chinese family and kinship terms with characters, pinyin, and English through an interactive radial map, helpful cards, and learning tips." />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <!-- Hero / Introduction -->
+    <header id="top" class="section hero" aria-labelledby="hero-title">
+      <div class="hero__inner container">
+        <div class="hero__copy">
+          <h1 id="hero-title">Navigate the Bonds of 家庭 (jiātíng)</h1>
+          <p class="lead">A one‑page, visual guide to Chinese kinship: characters + pinyin + English, with gentle interactions to make learning memorable.</p>
+          <p>
+            <a class="btn btn--primary" href="#map" data-scroll>Start Exploring Relationships</a>
+          </p>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <!-- Simple decorative SVG with floating animation -->
+          <svg class="orbit" viewBox="0 0 240 240" width="260" height="260" role="img" aria-label="Stylized family nodes">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#7dd5fe" />
+                <stop offset="1" stop-color="#2ed9c0" />
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="88" fill="none" stroke="url(#g1)" stroke-width="2" opacity="0.7" />
+            <circle cx="120" cy="120" r="58" fill="none" stroke="#f0c987" stroke-width="2" opacity="0.6" />
+            <circle cx="120" cy="120" r="6" fill="#ff7f50" />
+            <g class="orbit__dots">
+              <circle cx="40" cy="120" r="6" fill="#fefcf7" stroke="#ff7f50" stroke-width="2" />
+              <circle cx="200" cy="120" r="6" fill="#fefcf7" stroke="#2ed9c0" stroke-width="2" />
+              <circle cx="120" cy="42" r="6" fill="#fefcf7" stroke="#7dd5fe" stroke-width="2" />
+              <circle cx="120" cy="198" r="6" fill="#fefcf7" stroke="#f0c987" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Relationship Map -->
+    <main>
+      <section id="map" class="section map" aria-labelledby="map-title">
+        <div class="container">
+          <h2 id="map-title">Interactive Relationship Map</h2>
+          <p class="muted">Tap or hover the nodes around “我 (wǒ / I)” to reveal details. All nodes are keyboard‑focusable (Tab) and activatable (Enter/Space).</p>
+
+          <div class="radial" role="application" aria-label="Radial map of family roles">
+            <div class="radial__center" aria-live="polite" aria-atomic="true">
+              <div class="center__label" lang="zh-Hans" aria-hidden="true">我</div>
+              <div class="center__sub">wǒ · I</div>
+            </div>
+
+            <!-- Nodes (angle via style --angle, category via data-cat) -->
+            <button class="node" data-key="father" data-cat="immediate" style="--angle: 330deg; --radius: 10.5rem;">
+              <span class="node__zh" lang="zh-Hans">爸爸</span>
+              <span class="node__en">father</span>
+            </button>
+            <button class="node" data-key="mother" data-cat="immediate" style="--angle: 30deg; --radius: 10.5rem;">
+              <span class="node__zh" lang="zh-Hans">妈妈</span>
+              <span class="node__en">mother</span>
+            </button>
+
+            <button class="node" data-key="older_brother" data-cat="siblings" style="--angle: 300deg; --radius: 8.2rem;">
+              <span class="node__zh" lang="zh-Hans">哥哥</span>
+              <span class="node__en">older bro.</span>
+            </button>
+            <button class="node" data-key="younger_brother" data-cat="siblings" style="--angle: 270deg; --radius: 8.2rem;">
+              <span class="node__zh" lang="zh-Hans">弟弟</span>
+              <span class="node__en">younger bro.</span>
+            </button>
+            <button class="node" data-key="older_sister" data-cat="siblings" style="--angle: 240deg; --radius: 8.2rem;">
+              <span class="node__zh" lang="zh-Hans">姐姐</span>
+              <span class="node__en">older sis.</span>
+            </button>
+            <button class="node" data-key="younger_sister" data-cat="siblings" style="--angle: 210deg; --radius: 8.2rem;">
+              <span class="node__zh" lang="zh-Hans">妹妹</span>
+              <span class="node__en">younger sis.</span>
+            </button>
+
+            <button class="node" data-key="son" data-cat="immediate" style="--angle: 150deg; --radius: 8.8rem;">
+              <span class="node__zh" lang="zh-Hans">儿子</span>
+              <span class="node__en">son</span>
+            </button>
+            <button class="node" data-key="daughter" data-cat="immediate" style="--angle: 120deg; --radius: 8.8rem;">
+              <span class="node__zh" lang="zh-Hans">女儿</span>
+              <span class="node__en">daughter</span>
+            </button>
+
+            <button class="node" data-key="paternal_grandfather" data-cat="grandparents" style="--angle: 350deg; --radius: 13.2rem;">
+              <span class="node__zh" lang="zh-Hans">爷爷</span>
+              <span class="node__en">grandpa (pat.)</span>
+            </button>
+            <button class="node" data-key="paternal_grandmother" data-cat="grandparents" style="--angle: 10deg; --radius: 13.2rem;">
+              <span class="node__zh" lang="zh-Hans">奶奶</span>
+              <span class="node__en">grandma (pat.)</span>
+            </button>
+            <button class="node" data-key="maternal_grandfather" data-cat="grandparents" style="--angle: 70deg; --radius: 13.2rem;">
+              <span class="node__zh" lang="zh-Hans">外公</span>
+              <span class="node__en">grandpa (mat.)</span>
+            </button>
+            <button class="node" data-key="maternal_grandmother" data-cat="grandparents" style="--angle: 90deg; --radius: 13.2rem;">
+              <span class="node__zh" lang="zh-Hans">外婆</span>
+              <span class="node__en">grandma (mat.)</span>
+            </button>
+          </div>
+
+          <div id="info" class="info" role="region" aria-live="polite" aria-labelledby="info-title">
+            <h3 id="info-title">Relationship details</h3>
+            <div class="info__content" data-default>
+              <p class="muted">Select a node to learn the Chinese term, pinyin, translation, and usage note.</p>
+            </div>
+          </div>
+
+          <p class="sr-only" id="map-desc">The map places “me (我)” at center, with immediate family, siblings, and grandparents arranged around in colored rings. Selecting a node reveals details below.</p>
+        </div>
+      </section>
+
+      <!-- Category Highlights / Relationship Details Grid -->
+      <section id="categories" class="section categories" aria-labelledby="cat-title">
+        <div class="container">
+          <h2 id="cat-title">Category Highlights</h2>
+          <div class="grid reveal-on-scroll" id="category-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Learning Tips / Pronunciation Support -->
+      <section id="tips" class="section tips" aria-labelledby="tips-title">
+        <div class="container">
+          <h2 id="tips-title">Learning Tips & Pronunciation</h2>
+          <div class="tips__grid">
+            <article class="tip-card reveal-on-scroll">
+              <h3>Tone marks quick reference</h3>
+              <ul class="tones" aria-label="Mandarin tones using ma">
+                <li><span aria-hidden="true">mā</span><span class="sr-only">First tone (high level): mā</span></li>
+                <li><span aria-hidden="true">má</span><span class="sr-only">Second tone (rising): má</span></li>
+                <li><span aria-hidden="true">mǎ</span><span class="sr-only">Third tone (low dipping): mǎ</span></li>
+                <li><span aria-hidden="true">mà</span><span class="sr-only">Fourth tone (falling): mà</span></li>
+                <li><span aria-hidden="true">ma</span><span class="sr-only">Neutral tone: ma</span></li>
+              </ul>
+              <p class="muted">Tone marks in this guide follow Hanyu Pinyin conventions.</p>
+            </article>
+            <article class="tip-card reveal-on-scroll">
+              <h3>Pronunciation helper</h3>
+              <p>Click the <span class="icon-sound" aria-hidden="true"></span> icon in cards to imagine audio. Even without audio, say the pinyin aloud and match the tone mark shape with your voice.</p>
+            </article>
+            <article class="tip-card reveal-on-scroll">
+              <h3>Explore patterns</h3>
+              <p>Family words often repeat a syllable for familiarity: <strong>爸爸</strong> (bàba), <strong>妈妈</strong> (māma), <strong>哥哥</strong> (gēge), <strong>妹妹</strong> (mèimei).</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer / Glossary -->
+    <footer id="glossary" class="section footer" aria-labelledby="glossary-title">
+      <div class="container">
+        <h2 id="glossary-title">Glossary</h2>
+        <details class="glossary__toggle" open>
+          <summary>All terms in this page</summary>
+          <div id="glossary-list" class="glossary"></div>
+        </details>
+        <p class="backtop">
+          <a class="btn btn--ghost" href="#top" data-scroll>Back to Top</a>
+        </p>
+        <p class="legal muted">Made for language learners. Terminology may vary by region and context.</p>
+      </div>
+    </footer>
+
     <script src="./script.js" defer></script>
   </body>
 </html>
+
